@@ -145,6 +145,12 @@ class STTGUI:
     def setup_bindings(self):
         # Bind Enter key to toggle recording
         self.root.bind("<Return>", lambda e: self.toggle_recording())
+        
+        # Bind quit shortcuts
+        self.root.bind("<Control-q>", lambda e: self.quit_app())
+        self.root.bind("<Control-c>", lambda e: self.quit_app())
+        self.root.bind("<Control-w>", lambda e: self.quit_app())
+        
         self.root.focus_set()  # Make sure window can receive key events
 
     def init_whisper(self):
@@ -328,6 +334,19 @@ class STTGUI:
     def clear_text(self):
         """Clear the text output area"""
         self.text_output.delete("1.0", tk.END)
+
+    def quit_app(self):
+        """Quit the application gracefully"""
+        try:
+            # Stop any ongoing recording
+            if self.is_recording:
+                self.is_recording = False
+            
+            # Close the application
+            self.root.quit()
+            self.root.destroy()
+        except Exception:
+            pass  # Ignore errors during shutdown
 
 
 def main():

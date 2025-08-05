@@ -73,6 +73,9 @@ stt
 ## Keyboard Shortcuts
 
 - **Enter** - Start/stop recording
+- **Ctrl+Q** - Quit application
+- **Ctrl+C** - Quit application  
+- **Ctrl+W** - Quit application
 - **Focus** - Click on the window to ensure keyboard shortcuts work
 
 ## Interface
